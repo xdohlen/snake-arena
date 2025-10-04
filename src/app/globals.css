@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
+/* Futuristic Neon Green Theme */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --neon-green: #00ff41;
+  --neon-green-dark: #00cc33;
+  --neon-green-light: #33ff66;
+  --neon-blue: #00ffff;
+  --neon-purple: #8b5cf6;
+  --neon-pink: #ff0066;
+  --dark-bg: #0a0a0a;
+  --darker-bg: #050505;
+  --card-bg: rgba(0, 255, 65, 0.05);
+  --border-glow: rgba(0, 255, 65, 0.3);
+  --background: #0a0a0a;
+  --foreground: #00ff41;
 }
 
 @theme inline {
@@ -12,15 +23,115 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global neon glow effects - minimal intensity */
+.neon-glow {
+  box-shadow: 
+    0 0 2px var(--neon-green);
 }
 
+.neon-glow-blue {
+  box-shadow: 
+    0 0 2px var(--neon-blue);
+}
+
+.neon-border {
+  border: 1px solid var(--neon-green);
+  box-shadow: 
+    inset 0 0 3px var(--border-glow),
+    0 0 3px var(--border-glow);
+}
+
+.neon-text {
+  color: var(--neon-green);
+  text-shadow: 
+    0 0 2px var(--neon-green);
+}
+
+/* Animated background */
 body {
-  background: var(--background);
+  background: linear-gradient(45deg, #0a0a0a, #0f0f0f, #0a0a0a);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Matrix-style code rain effect */
+.matrix-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background: 
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 255, 65, 0.02) 100%);
+  overflow: hidden;
+}
+
+.matrix-rain::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: matrixMove 20s linear infinite;
+}
+
+.matrix-rain::after {
+  content: '01001001 01110010 01101111 01101110 00100000 01000001 01110010 01100101 01101110 01100001 01001001 01110010 01101111 01101110 00100000 01000001 01110010 01100101 01101110 01100001 01001001 01110010 01101111 01101110 00100000 01000001 01110010 01100101 01101110 01100001 01001001 01110010 01101111 01101110 00100000 01000001 01110010 01100101 01101110 01100001';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: rgba(0, 255, 65, 0.08);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: matrixText 30s linear infinite;
+  word-spacing: 100px;
+  line-height: 1.2;
+}
+
+@keyframes matrixMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(20px); }
+}
+
+@keyframes matrixText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-green);
+  border-radius: 4px;
+  box-shadow: 0 0 2px var(--neon-green);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-green-light);
 }

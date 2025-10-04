@@ -1,0 +1,122 @@
+[
+  {
+    "id": "winner_1759588218291",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 30,
+    "timestamp": 1759588216642,
+    "tournamentId": "tournament_1759586400000",
+    "date": "2025-10-04T14:30:18.291Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759590017132",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759590016589,
+    "tournamentId": "tournament_1759588200000",
+    "date": "2025-10-04T15:00:17.132Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759591817053",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759591816463,
+    "tournamentId": "tournament_1759590000000",
+    "date": "2025-10-04T15:30:17.053Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759593616963",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759593616403,
+    "tournamentId": "tournament_1759591800000",
+    "date": "2025-10-04T16:00:16.963Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759597222881",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759597219350,
+    "tournamentId": "tournament_1759593600000",
+    "date": "2025-10-04T17:00:22.881Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759597224301",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759597221112,
+    "tournamentId": "tournament_1759593600000",
+    "date": "2025-10-04T17:00:24.301Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759602638714",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759602636201,
+    "tournamentId": "tournament_1759600800000",
+    "date": "2025-10-04T18:30:38.714Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759604436818",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759604435853,
+    "tournamentId": "tournament_1759602600000",
+    "date": "2025-10-04T19:00:36.819Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759606236563",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759606235830,
+    "tournamentId": "tournament_1759604400000",
+    "date": "2025-10-04T19:30:36.563Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759608036514",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759608035732,
+    "tournamentId": "tournament_1759606200000",
+    "date": "2025-10-04T20:00:36.514Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759609836339",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 0,
+    "timestamp": 1759609835583,
+    "tournamentId": "tournament_1759608000000",
+    "date": "2025-10-04T20:30:36.339Z",
+    "paid": false,
+    "paymentTxHash": null
+  },
+  {
+    "id": "winner_1759611636227",
+    "wallet": "FTsS1TA12vKmPk3QZid3iHAz9f2abujj4doC9Us6WfZf",
+    "score": 30,
+    "timestamp": 1759611635362,
+    "tournamentId": "tournament_1759609800000",
+    "date": "2025-10-04T21:00:36.227Z",
+    "paid": false,
+    "paymentTxHash": null
+  }
+]

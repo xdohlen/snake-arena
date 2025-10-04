@@ -1,103 +1,204 @@
-import Image from "next/image";
+'use client';
+
+import MainLayout from '@/components/MainLayout';
+import SimpleSnakeGame from '@/components/SimpleSnakeGame';
+import Leaderboard from '@/components/Leaderboard';
+import PrizePool from '@/components/PrizePool';
+import GameModal from '@/components/GameModal';
+import GameSessionTracker from '@/components/GameSessionTracker';
+import PersonalStats from '@/components/PersonalStats';
+import BonusPointsStore from '@/components/BonusPointsStore';
+import TournamentWinnerModal from '@/components/TournamentWinnerModal';
+import { useState, useEffect } from 'react';
+import { useWalletContext } from '@/lib/walletContext';
+import { useLeaderboard } from '@/lib/useLeaderboard';
+import { tournamentService, TournamentWinner } from '@/lib/tournamentService';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const { isConnected, publicKey } = useWalletContext();
+  const { gameStats } = useLeaderboard();
+  const [currentScore, setCurrentScore] = useState(0);
+  const [isGameActive, setIsGameActive] = useState(false);
+  const [showGameModal, setShowGameModal] = useState(false);
+  const [finalScore, setFinalScore] = useState(0);
+  const [gameDuration, setGameDuration] = useState(0);
+  const [lastSession, setLastSession] = useState<unknown>(null);
+  const [showWinnerModal, setShowWinnerModal] = useState(false);
+  const [currentWinner, setCurrentWinner] = useState<TournamentWinner | null>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const handleScoreUpdate = (score: number) => {
+    setCurrentScore(score);
+  };
+
+  const handleGameStart = () => {
+    setIsGameActive(true);
+    setCurrentScore(0);
+            // Start the game using the exposed function with bonus points if available
+            if ((window as unknown as { startSnakeGame?: (useBonus: boolean) => void }).startSnakeGame) {
+              (window as unknown as { startSnakeGame: (useBonus: boolean) => void }).startSnakeGame(true); // Always try to use bonus points
+            }
+  };
+
+  const handleGameOver = (score: number, duration: number = 0) => {
+    setIsGameActive(false);
+    setFinalScore(score);
+    setGameDuration(duration);
+    setShowGameModal(true);
+  };
+
+  const handleSessionComplete = (session: unknown) => {
+    setLastSession(session);
+    console.log('Session completed:', session);
+  };
+
+  const handlePlayAgain = () => {
+    setShowGameModal(false);
+    setCurrentScore(0);
+    setIsGameActive(false);
+  };
+
+  const handleCloseModal = () => {
+    setShowGameModal(false);
+  };
+
+  // Tournament winner detection
+  useEffect(() => {
+    const unsubscribe = tournamentService.subscribeToWinners((winner) => {
+      console.log('🎉 WINNER MODAL TRIGGERED:', winner);
+      setCurrentWinner(winner);
+      setShowWinnerModal(true);
+    });
+
+    return unsubscribe;
+  }, []);
+
+
+
+  return (
+            <MainLayout>
+              {/* Title Banner */}
+              <div className="text-center mb-8">
+                <h1 className="text-3xl md:text-4xl font-bold text-[#00ff41] mb-2 neon-text">
+                  🎮 PLAY SNAKE · WIN CREATOR REWARDS 🎮
+                </h1>
+                <p className="text-lg md:text-xl text-[#00ffff] neon-text">
+                  Every $SOLNAKE trade funds your prizes. Battle every 30 minutes!
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Game Section */}
+        <div className="lg:col-span-2 space-y-8">
+                  <div className="bg-black/40 border border-[#00ff41]/30 rounded-lg p-6 neon-border">
+                    <div className="text-center mb-6">
+                      <h2 className="text-2xl font-bold text-[#00ff41] mb-2 neon-text">Game Arena</h2>
+                        {!isConnected && (
+                        <div className="bg-[#ff0066]/10 border border-[#ff0066]/30 rounded-lg p-4 mb-4 neon-glow-blue">
+                          <div className="text-[#ff0066] font-medium mb-2 neon-text">
+                            ⚠️ Wallet Required
+                          </div>
+                          <div className="text-sm text-[#00ff41]/80">
+                            Connect your Solana wallet to play and compete for $SOLNAKE prizes
+                          </div>
+                        </div>
+                      )}
+                    </div>
+            
+                    <SimpleSnakeGame 
+                      onScoreUpdate={handleScoreUpdate}
+                      onGameOver={handleGameOver}
+                    />
+                    
+                    {/* Pay-to-Win Section - Right under game */}
+                    {isConnected && (
+                      <div className="mt-6">
+                        <BonusPointsStore />
+                      </div>
+                    )}
+                    
+                    {/* Game Session Tracker */}
+                    <GameSessionTracker
+                      isGameActive={isGameActive}
+                      currentScore={currentScore}
+                      onSessionComplete={handleSessionComplete}
+                    />
+            
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+
+        {/* Sidebar */}
+                <div className="space-y-6">
+                  <PrizePool 
+                    playerCount={gameStats.activePlayers} 
+                    isConnected={isConnected}
+                  />
+          
+          <Leaderboard 
+            currentScore={currentScore}
+            isGameActive={isGameActive}
+            currentWallet={publicKey?.toString()}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          
+                  {isConnected && (
+                    <>
+                      <PersonalStats />
+                    </>
+                  )}
+        </div>
+              </div>
+
+
+
+              {/* Features Section */}
+              <div className="mt-16 bg-black/40 border border-[#00ff41]/30 rounded-lg p-8 neon-border">
+                <h2 className="text-2xl font-bold text-center text-[#00ff41] mb-8 neon-text">
+                  🎮 How It Works
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div className="text-center">
+                    <div className="text-4xl mb-4 neon-text">🔗</div>
+                    <h3 className="text-xl font-bold text-[#00ff41] mb-2 neon-text">Connect Wallet</h3>
+                    <p className="text-[#00ff41]/80">
+                      Connect your Solana wallet (Phantom, Solflare) to win $SOLNAKE volume rewards
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-4xl mb-4 neon-text">🎮</div>
+                    <h3 className="text-xl font-bold text-[#00ffff] mb-2 neon-text">Play Snake</h3>
+                    <p className="text-[#00ff41]/80">
+                      Play the classic snake game with modern controls and compete for high scores
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-4xl mb-4 neon-text">🏆</div>
+                    <h3 className="text-xl font-bold text-[#ff0066] mb-2 neon-text">Win $SOLNAKE Rewards</h3>
+                    <p className="text-[#00ff41]/80">
+                      Climb the leaderboard and win SOL from $SOLNAKE volume every 30 minutes
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Game Over Modal */}
+              <GameModal
+                isOpen={showGameModal}
+                onClose={handleCloseModal}
+                finalScore={finalScore}
+                onPlayAgain={handlePlayAgain}
+              />
+
+              {/* Tournament Winner Modal */}
+              {currentWinner && (
+                <TournamentWinnerModal
+                  isOpen={showWinnerModal}
+                  onClose={() => {
+                    setShowWinnerModal(false);
+                    setCurrentWinner(null);
+                  }}
+                  winner={currentWinner}
+                />
+              )}
+
+    </MainLayout>
   );
 }
